@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -70,6 +69,8 @@ button{cursor:pointer}
 .profile{border-top:1px solid #684342;margin-top:18px;padding:18px 8px 0;display:flex;align-items:center;gap:11px}
 .avatar{width:36px;height:36px;background:var(--olive);border-radius:50%;display:grid;place-items:center;font-weight:bold}
 .profile small{display:block;font-size:10px;color:#D8C8BB;margin-top:4px}
+.logout-btn{margin:10px 8px 0;padding:9px 11px;border:1px solid #91605D;border-radius:8px;background:transparent;color:#FFF9F1;text-align:left;font-size:10px}
+.logout-btn:hover{background:#5A2928}
 .main{margin-left:245px;padding:27px 35px;max-width:1700px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}
 .top-left{display:flex;align-items:center;gap:12px}
@@ -185,13 +186,204 @@ label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E51
  .topbar .primary{font-size:8px;padding:9px}
  .amount{font-size:15px}
 }
+
+/* SpendLens Authentication */
+#auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: var(--oat);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 35px #30252212;
+}
+
+.auth-card h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    color: var(--cherry);
+    text-align: center;
+    font-size: 32px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 10px 0 25px;
+}
+
+.auth-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.auth-tabs button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--oat);
+    color: var(--cherry);
+}
+
+.auth-tabs button.active {
+    background: var(--cherry);
+    color: white;
+}
+
+#auth-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    background: var(--cherry);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#auth-message {
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--cherry);
+    text-align: center;
+}
+
+.app[hidden] {
+    display: none !important;
+}
+
+/* SpendLens responsive improvements */
+
+* {
+  box-sizing: border-box;
+}
+
+img,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+.dashboard,
+.main-content,
+.content-area {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid,
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content,
+  .content-area {
+    width: 100%;
+    padding: 16px;
+  }
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+  }
+
+  button {
+    min-height: 42px;
+  }
+}
+
 </style>
 </head>
 
 <body>
-<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
-<div class="app">
 
+<div id="auth-container">
+
+    <div class="auth-card">
+
+        <h1>SpendLens</h1>
+        <p>Manage your finances with clarity.</p>
+
+        <div class="auth-tabs">
+            <button id="login-tab" class="active">Login</button>
+            <button id="signup-tab">Sign Up</button>
+        </div>
+
+        <form id="auth-form">
+
+            <div id="name-field" style="display: none;">
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                >
+            </div>
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                minlength="6"
+                required
+            >
+
+            <button type="submit" id="auth-submit">
+                Login
+            </button>
+
+            <p id="auth-message"></p>
+
+        </form>
+
+    </div>
+</div>
+<div class="mobile-overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="app" id="app-container" hidden>
 <aside class="sidebar" id="sidebar">
  <div class="logo"><b>S</b>Spend<span>Lens.</span></div>
  <p class="menu-title">WORKSPACE</p>
@@ -212,9 +404,10 @@ label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E51
  <div class="sidebar-bottom">
   <nav class="nav"><a href="#" data-page="settings"><i>⚙</i>Settings</a></nav>
   <div class="profile">
-   <div class="avatar">A</div>
-   <div><strong style="font-size:11px">My Business</strong><small>Business Account</small></div>
+   <div class="avatar">S</div>
+   <div><strong id="profile-business-name" style="font-size:11px">My Business</strong><small id="profile-email">Business Account</small></div>
   </div>
+  <button class="logout-btn" type="button" onclick="handleSpendLensLogout()">Log out</button>
  </div>
 </aside>
 
@@ -409,37 +602,45 @@ const SPENDLENS_VERSION="1.1.0-phase1";
 // ---------------- DATA & STORAGE ----------------
 // Use local calendar dates (UTC conversion can shift the date in some time zones).
 const today=()=>{const d=new Date();const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,"0");const day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`};
+
+// Reusable validation helpers for financial forms.
+function isValidAmount(value){
+ const amount=Number(value);
+ return value!=="" && Number.isFinite(amount) && amount>0;
+}
+function isValidDate(value){
+ if(typeof value!=="string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+ const date=new Date(value+"T00:00:00");
+ return !Number.isNaN(date.getTime()) &&
+  date.getFullYear()===Number(value.slice(0,4)) &&
+  date.getMonth()+1===Number(value.slice(5,7)) &&
+  date.getDate()===Number(value.slice(8,10));
+}
 const localMonthKey=(date=new Date())=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
 const paidAmount=debt=>(Array.isArray(debt.payments)?debt.payments:[]).reduce((sum,p)=>sum+(Number(p.amount)||0),0);
 const remainingAmount=debt=>Math.max(0,(Number(debt.amount)||0)-paidAmount(debt));
 const money=n=>"Rs. "+Math.round(n).toLocaleString("en-PK");
-const load=(key,fallback)=>{
- try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)??fallback}
- catch(err){console.error(`SpendLens could not read ${key}`,err);return fallback}
-};
-let transactions=load("sl_transactions",[]);
-let debts=load("sl_debts",[]).map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[]}));
-let budgets=load("sl_budgets",[
+// Financial data is loaded from Firestore only after Firebase confirms the user.
+let activeUserId=null;
+let transactions=[];
+let debts=[];
+let budgets=[
  {category:"Inventory",limit:25000},
  {category:"Transport",limit:10000},
  {category:"Bills",limit:8000},
  {category:"Rent",limit:12000}
-]);
-let settings=load("sl_settings",{name:"My Business",budget:50000});
+];
+let settings={name:"My Business",budget:50000};
 let charts={};
 
 function save(){
- try{
-  localStorage.setItem("sl_transactions",JSON.stringify(transactions));
-  localStorage.setItem("sl_debts",JSON.stringify(debts));
-  localStorage.setItem("sl_budgets",JSON.stringify(budgets));
-  localStorage.setItem("sl_settings",JSON.stringify(settings));
-  return true;
- }catch(err){
-  console.error("SpendLens could not save data",err);
-  alert("SpendLens could not save your changes in this browser. Check available storage and export your data before continuing.");
+ // Never save data unless an authenticated user's Firestore session is ready.
+ if(!activeUserId){
+  console.warn("SpendLens ignored a save because no authenticated account is active.");
   return false;
  }
+ window.dispatchEvent(new CustomEvent("spendlens:datachange"));
+ return true;
 }
 function totals(){
  let income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
@@ -504,13 +705,17 @@ document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)m.c
 
 document.getElementById("txForm").onsubmit=e=>{
  e.preventDefault();
+ const name=document.getElementById("txName").value.trim();
+ const amountValue=document.getElementById("txAmount").value;
+ const date=document.getElementById("txDate").value;
+ if(!name){alert("Please enter a transaction description.");document.getElementById("txName").focus();return;}
+ if(!isValidAmount(amountValue)){alert("Please enter an amount greater than zero.");document.getElementById("txAmount").focus();return;}
+ if(!isValidDate(date)){alert("Please select a valid transaction date.");document.getElementById("txDate").focus();return;}
  transactions.unshift({
- id:Date.now(),name:document.getElementById("txName").value.trim(),
- amount:Number(document.getElementById("txAmount").value),
- type:document.getElementById("txType").value,
- category:document.getElementById("txCategory").value,
- payment:document.getElementById("txPayment").value,
- date:document.getElementById("txDate").value
+  id:Date.now(),name,amount:Number(amountValue),
+  type:document.getElementById("txType").value,
+  category:document.getElementById("txCategory").value,
+  payment:document.getElementById("txPayment").value,date
  });
  save();e.target.reset();closeModal("txModal");refresh();
 };
@@ -593,10 +798,17 @@ function renderBudgets(){
  }).join("")||'<div class="empty">No budgets configured.</div>';
 }
 function addBudget(){
- let category=prompt("Enter budget category:");
- if(!category)return;
- let limit=Number(prompt("Enter monthly limit (PKR):"));
- if(!limit||limit<=0)return alert("Enter a valid amount.");
+ const categoryInput=prompt("Enter budget category:");
+ if(categoryInput===null)return;
+ const category=categoryInput.trim();
+ if(!category){alert("Please enter a budget category.");return;}
+ if(budgets.some(item=>String(item.category).toLowerCase()===category.toLowerCase())){
+  alert("A budget for this category already exists.");return;
+ }
+ const limitInput=prompt("Enter monthly limit (PKR):");
+ if(limitInput===null)return;
+ if(!isValidAmount(limitInput.trim())){alert("Please enter a budget limit greater than zero.");return;}
+ const limit=Number(limitInput);
  budgets.push({category,limit});save();renderBudgets();renderDashboard();
 }
 
@@ -624,12 +836,17 @@ function renderCashflow(){
 // ---------------- UDHAAR ----------------
 document.getElementById("debtForm").onsubmit=e=>{
  e.preventDefault();
- debts.push({
- id:Date.now(),name:document.getElementById("dName").value,
- phone:document.getElementById("dPhone").value,
- amount:Number(document.getElementById("dAmount").value),
- due:document.getElementById("dDate").value
- });
+ const name=document.getElementById("dName").value.trim();
+ const phone=document.getElementById("dPhone").value.trim();
+ const amountValue=document.getElementById("dAmount").value;
+ const due=document.getElementById("dDate").value;
+ if(!name){alert("Please enter the customer's name.");document.getElementById("dName").focus();return;}
+ if(phone && !/^[+0-9()\s-]{7,20}$/.test(phone)){
+  alert("Please enter a valid phone number, or leave it blank.");document.getElementById("dPhone").focus();return;
+ }
+ if(!isValidAmount(amountValue)){alert("Please enter a debt amount greater than zero.");document.getElementById("dAmount").focus();return;}
+ if(!isValidDate(due)){alert("Please select a valid due date.");document.getElementById("dDate").focus();return;}
+ debts.push({id:Date.now(),name,phone,amount:Number(amountValue),due});
  save();e.target.reset();closeModal("debtModal");renderDebts();
 };
 function renderDebts(){
@@ -800,8 +1017,14 @@ function useOCR(){
 
 // ---------------- SETTINGS ----------------
 function saveSettings(){
- settings.name=document.getElementById("businessName").value.trim()||"My Business";
- settings.budget=Math.max(1,Number(document.getElementById("monthlyBudget").value)||50000);
+ const name=document.getElementById("businessName").value.trim();
+ const budgetValue=document.getElementById("monthlyBudget").value;
+ if(!name){alert("Please enter a business name.");document.getElementById("businessName").focus();return;}
+ if(!isValidAmount(budgetValue)){alert("Please enter a monthly budget greater than zero.");document.getElementById("monthlyBudget").focus();return;}
+ settings.name=name;
+ settings.budget=Number(budgetValue);
+ const businessName=document.getElementById("profile-business-name");
+ if(businessName)businessName.textContent=settings.name;
  save();alert("Settings saved!");refresh();
 }
 
@@ -811,7 +1034,48 @@ function refresh(){
  const active=document.querySelector(".page.active")?.id;
  if(active)renderPage(active);
 }
-renderDashboard();
+// Small bridge between this existing dashboard script and the Firebase module.
+window.spendLensSetUser = function(uid){
+ activeUserId=uid||null;
+};
+window.spendLensGetData = function(){
+ return {
+  transactions:JSON.parse(JSON.stringify(transactions)),
+  debts:JSON.parse(JSON.stringify(debts)),
+  budgets:JSON.parse(JSON.stringify(budgets)),
+  settings:{...settings}
+ };
+};
+window.spendLensSetData = function(data){
+ transactions=Array.isArray(data?.transactions)?data.transactions:[];
+ debts=Array.isArray(data?.debts)?data.debts.map(d=>({...d,payments:Array.isArray(d.payments)?d.payments:[]})):[];
+ budgets=Array.isArray(data?.budgets)?data.budgets:[
+  {category:"Inventory",limit:25000},
+  {category:"Transport",limit:10000},
+  {category:"Bills",limit:8000},
+  {category:"Rent",limit:12000}
+ ];
+ settings=data?.settings&&typeof data.settings==="object"
+  ?{name:data.settings.name||"My Business",budget:Number(data.settings.budget)||50000}
+  :{name:"My Business",budget:50000};
+ const businessName=document.getElementById("profile-business-name");
+ if(businessName)businessName.textContent=settings.name;
+ renderDashboard();
+ const activePage=document.querySelector(".page.active")?.id;
+ if(activePage&&activePage!=="dashboard")renderPage(activePage);
+};
+window.spendLensClearData = function(){
+ transactions=[];
+ debts=[];
+ budgets=[];
+ settings={name:"My Business",budget:50000};
+ Object.values(charts).forEach(chart=>{if(chart)chart.destroy()});
+ charts={};
+ const businessName=document.getElementById("profile-business-name");
+ if(businessName)businessName.textContent="My Business";
+};
+
 </script>
+<script type="module" src="./auth-ui.js"></script>
 </body>
 </html>
