@@ -9,8 +9,13 @@ import {
 
 import {
     loadUserData,
-    saveUserData
+    applyUserChanges
 } from "./firestore-service.js";
+
+import {
+    computeChanges,
+    cloneSnapshot
+} from "./sync-diff.js";
 
 const authContainer = document.getElementById("auth-container");
 const appContainer = document.getElementById("app-container");
@@ -28,6 +33,10 @@ let authGeneration = 0;
 let dataReady = false;
 let saveTimer = null;
 let saveQueue = Promise.resolve();
+// Last snapshot confirmed synced to Firestore in this session. Diffs are
+// computed against this baseline, so records created by another tab or
+// device after load can never be deleted by this session.
+let lastSyncedSnapshot = null;
 
 function setMode(mode) {
     currentMode = mode;
@@ -39,6 +48,25 @@ function setMode(mode) {
     signupTab.classList.toggle("active", signup);
     submitButton.textContent = signup ? "Create Account" : "Login";
     message.textContent = "";
+}
+
+const syncStatus = document.getElementById("sync-status");
+
+function setSyncStatus(state, text) {
+    if (!syncStatus) return;
+    syncStatus.dataset.state = state;
+    syncStatus.textContent = text;
+    syncStatus.title = state === "error"
+        ? "Click to retry syncing"
+        : "Firestore sync status";
+}
+
+if (syncStatus) {
+    syncStatus.addEventListener("click", () => {
+        if (syncStatus.dataset.state === "error") {
+            window.dispatchEvent(new CustomEvent("spendlens:datachange"));
+        }
+    });
 }
 
 loginTab.addEventListener("click", () => setMode("login"));
@@ -54,8 +82,9 @@ authForm.addEventListener("submit", async event => {
     message.textContent = "Please wait...";
 
     try {
+        const name = document.getElementById("name")?.value ?? "";
         const result = currentMode === "signup"
-            ? await signUp(email, password)
+            ? await signUp(email, password, name)
             : await login(email, password);
 
         if (!result.success) {
@@ -63,7 +92,7 @@ authForm.addEventListener("submit", async event => {
         }
     } catch (error) {
         console.error("SpendLens authentication error:", error);
-        message.textContent = error.message || "Something went wrong. Please try again.";
+        message.textContent = "Something went wrong. Please try again.";
     } finally {
         submitButton.disabled = false;
     }
@@ -78,6 +107,8 @@ function clearActiveSession() {
     authGeneration += 1;
     activeUid = null;
     dataReady = false;
+    lastSyncedSnapshot = null;
+    setSyncStatus("idle", "");
 
     if (saveTimer) {
         clearTimeout(saveTimer);
@@ -114,6 +145,8 @@ async function loadAccount(user) {
         }
 
         window.spendLensSetData(data);
+        lastSyncedSnapshot = cloneSnapshot(window.spendLensGetData());
+        setSyncStatus("saved", "Saved");
 
         if (profileEmail) {
             profileEmail.textContent = user.email || "Business Account";
@@ -153,6 +186,7 @@ async function loadAccount(user) {
 
 window.addEventListener("spendlens:datachange", () => {
     if (!activeUid || !dataReady) return;
+    setSyncStatus("saving", "Saving\u2026");
 
     const uid = activeUid;
     const generation = authGeneration;
@@ -185,7 +219,18 @@ window.addEventListener("spendlens:datachange", () => {
                     return;
                 }
 
-                await saveUserData(uid, snapshot);
+                const changes = computeChanges(
+                    lastSyncedSnapshot, snapshot);
+
+                if (changes.isEmpty) {
+                    setSyncStatus("saved", "Saved");
+                    return;
+                }
+
+                setSyncStatus("saving", "Saving\u2026");
+                await applyUserChanges(uid, changes);
+                lastSyncedSnapshot = cloneSnapshot(snapshot);
+                setSyncStatus("saved", "Saved");
             })
             .catch(error => {
                 console.error(
@@ -197,8 +242,10 @@ window.addEventListener("spendlens:datachange", () => {
                     uid === activeUid &&
                     generation === authGeneration
                 ) {
-                    message.textContent =
-                        "A change could not sync to Firestore. Check your connection and Firestore rules.";
+                    // Visible inside the app (the old code wrote this to
+                    // the hidden auth screen). Baseline is unchanged, so
+                    // clicking the status retries the same diff.
+                    setSyncStatus("error", "Sync failed \u2014 retry");
                 }
             });
     }, 350);

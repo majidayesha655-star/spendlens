@@ -1,0 +1,107 @@
+rules_version = '2';
+
+// SpendLens Phase 1 hardened rules — DRAFT, test before deploying.
+// Replaces the single recursive owner grant with explicit, validated
+// matches for the four collections the app actually uses. Any other
+// path (including future server-only AI data) is denied to clients.
+//
+// Compatibility: validation checks required fields and types only.
+// It deliberately does NOT use hasOnly(), so existing records with
+// extra legacy fields keep working. createdAt/updatedAt are optional
+// numbers added by Phase 1 sync.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidDate(value) {
+      return value is string
+        && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isPositiveAmount(value) {
+      return value is number && value > 0 && value < 1000000000000;
+    }
+
+    function isShortText(value, maxLength) {
+      return value is string
+        && value.size() > 0
+        && value.size() <= maxLength;
+    }
+
+    function optionalTimestamp(data, field) {
+      return !(field in data) || data[field] is number;
+    }
+
+    function validTransaction(data) {
+      return isShortText(data.name, 200)
+        && isPositiveAmount(data.amount)
+        && data.type in ['income', 'expense']
+        && isShortText(data.category, 50)
+        && isShortText(data.payment, 50)
+        && isValidDate(data.date)
+        && optionalTimestamp(data, 'createdAt')
+        && optionalTimestamp(data, 'updatedAt');
+    }
+
+    function validDebt(data) {
+      return isShortText(data.name, 200)
+        && isPositiveAmount(data.amount)
+        && isValidDate(data.due)
+        && (!('phone' in data)
+            || (data.phone is string && data.phone.size() <= 20))
+        && (!('payments' in data)
+            || (data.payments is list && data.payments.size() <= 500))
+        && optionalTimestamp(data, 'createdAt')
+        && optionalTimestamp(data, 'updatedAt');
+    }
+
+    function validBudget(data) {
+      return isShortText(data.category, 50)
+        && isPositiveAmount(data.limit)
+        && optionalTimestamp(data, 'createdAt')
+        && optionalTimestamp(data, 'updatedAt');
+    }
+
+    function validSettings(data) {
+      return isShortText(data.name, 100)
+        && isPositiveAmount(data.budget)
+        && optionalTimestamp(data, 'updatedAt');
+    }
+
+    match /users/{userId}/transactions/{docId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && validTransaction(request.resource.data);
+    }
+
+    match /users/{userId}/debts/{docId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && validDebt(request.resource.data);
+    }
+
+    match /users/{userId}/budgets/{docId} {
+      allow read, delete: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && validBudget(request.resource.data);
+    }
+
+    match /users/{userId}/settings/{docId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && docId == 'profile'
+        && validSettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Deny everything else, including any other subcollection
+    // under a user folder.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"dependencies":{"firebase-admin":"^13.0.0"},"engines":{"node":">=20"},"name":"spendlens","private":true,"scripts":{"test":"node --test tests/analytics.test.mjs tests/sync-diff.test.mjs tests/gateway.test.mjs"},"type":"module"}

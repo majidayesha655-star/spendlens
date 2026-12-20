@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SpendLens - AI Business Finance</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" integrity="sha384-vsrfeLOOY6KuIYKDlmVH5UiBmgIdB1oEf7p01YgWHuqmOHfZr374+odEv96n9tNC" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" integrity="sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -14,7 +14,7 @@
  /* SpendLens brand palette */
  --butter:#FFEDAB;--cherry:#75070C;--olive:#4F6815;--oat:#F0E6DA;
  --navy:#3B2524;--purple:var(--cherry);--bg:var(--oat);
- --muted:#786F68;--border:#E2D5C8;--green:#187A45;
+ --muted:#5F554C;--border:#E2D5C8;--green:#187A45;
  --red:#C4473A;--white:#FFFCF7;--surface:#FFFCF7;
  --text:#302522;--blue:#356B8C;
 }
@@ -59,7 +59,7 @@ button{cursor:pointer}
 .logo{font-size:23px;font-weight:800;padding:5px 10px 38px}
 .logo b{background:var(--purple);padding:8px 11px;border-radius:10px;margin-right:8px}
 .logo span{color:var(--butter)}
-.menu-title{font-size:10px;letter-spacing:1.5px;color:#C7B6A8;padding:0 12px 13px}
+.menu-title{font-size:11px;letter-spacing:1.5px;color:#C7B6A8;padding:0 12px 13px}
 .nav{display:flex;flex-direction:column;gap:5px}
 .nav a{color:#E7D8CC;text-decoration:none;padding:12px 13px;border-radius:9px;font-size:12px;display:flex;gap:12px;align-items:center}
 .nav a:hover,.nav a.active{background:#5A2928;color:white}
@@ -68,8 +68,8 @@ button{cursor:pointer}
 .sidebar-bottom{margin-top:auto}
 .profile{border-top:1px solid #684342;margin-top:18px;padding:18px 8px 0;display:flex;align-items:center;gap:11px}
 .avatar{width:36px;height:36px;background:var(--olive);border-radius:50%;display:grid;place-items:center;font-weight:bold}
-.profile small{display:block;font-size:10px;color:#D8C8BB;margin-top:4px}
-.logout-btn{margin:10px 8px 0;padding:9px 11px;border:1px solid #91605D;border-radius:8px;background:transparent;color:#FFF9F1;text-align:left;font-size:10px}
+.profile small{display:block;font-size:11px;color:#D8C8BB;margin-top:4px}
+.logout-btn{margin:10px 8px 0;padding:9px 11px;border:1px solid #91605D;border-radius:8px;background:transparent;color:#FFF9F1;text-align:left;font-size:11px}
 .logout-btn:hover{background:#5A2928}
 .main{margin-left:245px;padding:27px 35px;max-width:1700px}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}
@@ -94,30 +94,30 @@ button{cursor:pointer}
 .red{background:#FBE8E4;color:#e46b6b}
 .blue{background:#E5EEF2;color:var(--blue)}
 .amount{font-size:22px;font-weight:700;margin:14px 0 8px;word-break:break-word}
-.hint{font-size:10px;color:var(--muted)}
+.hint{font-size:11px;color:var(--muted)}
 .positive{color:var(--green)}
 .negative{color:var(--red)}
 .content-grid{grid-template-columns:1.65fr 1fr;margin-bottom:17px}
 .panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:19px}
 .panel-heading h3,.panel h3{font-size:13px}
-.panel-heading p,.sub{font-size:10px;color:var(--muted);margin-top:5px}
-.tag{font-size:9px;padding:7px 9px;border-radius:6px;background:#F8EED0;color:var(--purple)}
+.panel-heading p,.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.tag{font-size:11px;padding:7px 9px;border-radius:6px;background:#F8EED0;color:var(--purple)}
 .chart-wrap{height:235px;position:relative}
 .budget-total{font-size:22px;margin:17px 0 12px}
 .budget-total small{font-size:11px;color:var(--muted);font-weight:400}
 .progress{height:7px;background:#E8DDD2;border-radius:20px;overflow:hidden;margin:10px 0}
 .progress div{height:100%;background:var(--purple);border-radius:20px}
-.budget-item{display:flex;justify-content:space-between;gap:10px;font-size:10px;margin:16px 0}
-.budget-item strong{font-size:10px}
+.budget-item{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin:16px 0}
+.budget-item strong{font-size:11px}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:580px}
-th{text-align:left;color:#8B8179;font-size:9px;font-weight:500;padding:12px 9px;border-bottom:1px solid var(--border)}
-td{font-size:10px;padding:14px 9px;border-bottom:1px solid #EDE3D9}
+th{text-align:left;color:#8B8179;font-size:11px;font-weight:500;padding:12px 9px;border-bottom:1px solid var(--border)}
+td{font-size:11px;padding:14px 9px;border-bottom:1px solid #EDE3D9}
 td strong{font-weight:600}
-.status{background:#E8F1DF;color:#20a36a;border-radius:20px;padding:5px 8px;font-size:9px}
+.status{background:#E8F1DF;color:#20a36a;border-radius:20px;padding:5px 8px;font-size:11px}
 .status.late{background:#FBE8E4;color:var(--red)}
-.text-btn{border:0;background:none;color:var(--purple);font-size:10px}
+.text-btn{border:0;background:none;color:var(--purple);font-size:11px}
 .page-title{margin-bottom:18px}
 .page-title h3{font-size:15px}
 .page-title p{font-size:11px;color:var(--muted);margin-top:5px}
@@ -128,7 +128,7 @@ input,select,textarea{
  outline:none;font-size:11px;background:white;color:var(--text);
 }
 input:focus,select:focus,textarea:focus{border-color:var(--purple)}
-label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E514B}
+label{display:block;font-size:11px;font-weight:600;margin:13px 0 7px;color:#5E514B}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form-grid .full{grid-column:1/-1}
 .modal{position:fixed;inset:0;background:#30252299;z-index:50;display:none;align-items:center;justify-content:center;padding:15px}
@@ -139,7 +139,7 @@ label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E51
 .close{border:0;background:#F3E9DE;border-radius:7px;width:29px;height:29px}
 .full-btn{width:100%;margin-top:18px}
 .empty{text-align:center;color:var(--muted);padding:25px}
-.alert{border-radius:9px;padding:13px;margin:10px 0;font-size:10px;line-height:1.7}
+.alert{border-radius:9px;padding:13px;margin:10px 0;font-size:11px;line-height:1.7}
 .alert.warning{background:#FBF2D7;color:#785516}
 .alert.info{background:#F8EED0;color:var(--cherry)}
 .alert.success{background:#E8F1DF;color:#315B18}
@@ -148,13 +148,26 @@ label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E51
 .bot{background:white;border:1px solid var(--border)}
 .user{background:var(--cherry);color:white;margin-left:auto}
 .chat-form{display:flex;gap:8px}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.toast-region{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--cherry);color:#FFF7EA;border-radius:10px;padding:11px 16px;font-size:12px;box-shadow:0 8px 24px rgba(60,30,10,.28);max-width:min(92vw,480px);text-align:center}
+.row-actions{white-space:nowrap}
+.row-actions button{border:1px solid var(--border);background:white;color:var(--cherry);border-radius:7px;padding:5px 9px;font-size:11px;margin-left:5px}
+.row-actions .danger{color:#9B1C1C}
+.draft-card{border:1px solid #D7C5AE;background:#FFF9EB;border-radius:10px;padding:12px;margin-top:8px}
+.draft-card strong{color:var(--cherry)}
+.draft-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.draft-actions button{border:1px solid var(--border);background:white;color:var(--cherry);border-radius:8px;padding:8px 11px;font-size:11px;font-weight:600}
+.draft-actions .confirm{background:var(--olive);border-color:var(--olive);color:white}
+.draft-actions button:disabled{opacity:.5;cursor:default}
+.message.typing{color:var(--muted);font-style:italic}
 .chat-form input{flex:1;min-width:0}
 .quick{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
-.quick button{border:1px solid #E4D7C9;background:white;color:var(--cherry);padding:7px 10px;border-radius:20px;font-size:9px}
+.quick button{border:1px solid #E4D7C9;background:white;color:var(--cherry);padding:7px 10px;border-radius:20px;font-size:11px}
 .feature-grid{grid-template-columns:repeat(2,1fr)}
 .feature{border:1px solid var(--border);border-radius:11px;padding:16px;margin-top:12px}
 .feature h4{font-size:11px;margin-bottom:7px}
-.feature p{font-size:10px;color:var(--muted);line-height:1.7}
+.feature p{font-size:11px;color:var(--muted);line-height:1.7}
 .upload-area{border:2px dashed #CFC0A9;border-radius:12px;padding:28px;text-align:center;background:#FFF9EB}
 .upload-area p{font-size:11px;color:var(--muted);margin:9px}
 .result{background:#F8EED0;padding:15px;border-radius:10px;margin-top:15px;font-size:11px;line-height:1.8;white-space:pre-wrap}
@@ -168,13 +181,13 @@ label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E51
  .main{margin:0;padding:18px 13px}
  .mobile-menu{display:block;border:1px solid var(--border);background:white;padding:9px 11px;border-radius:8px}
  .topbar h2{font-size:18px}
- .topbar p{font-size:9px}
+ .topbar p{font-size:11px}
  .topbar{align-items:flex-start}
- .actions .btn{padding:10px;font-size:9px}
+ .actions .btn{padding:10px;font-size:11px}
  .stats{gap:9px}
  .card{padding:13px}
  .amount{font-size:17px}
- .card-top{font-size:9px}
+ .card-top{font-size:11px}
  .icon{width:30px;height:30px}
  .content-grid{gap:12px}
  .panel{padding:14px}
@@ -258,6 +271,42 @@ label{display:block;font-size:10px;font-weight:600;margin:13px 0 7px;color:#5E51
     color: var(--cherry);
     text-align: center;
 }
+
+#forgot-password {
+    display: block;
+    margin: 14px auto 0;
+    border: 0;
+    background: none;
+    color: var(--olive);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#forgot-password:hover { text-decoration: underline; }
+#forgot-password:disabled { opacity: .55; cursor: wait; }
+
+#sync-status {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: default;
+    white-space: nowrap;
+}
+
+#sync-status[data-state="saved"] { color: var(--olive); }
+#sync-status[data-state="saving"] { color: var(--cherry); }
+#sync-status[data-state="error"] {
+    color: #fff;
+    background: var(--red);
+    border-color: var(--red);
+    cursor: pointer;
+}
+#sync-status:empty { display: none; }
 
 .app[hidden] {
     display: none !important;
@@ -376,6 +425,10 @@ button {
                 Login
             </button>
 
+            <button type="button" id="forgot-password">
+                Forgot password?
+            </button>
+
             <p id="auth-message"></p>
 
         </form>
@@ -418,6 +471,7 @@ button {
   <div><h2 id="heading">Dashboard</h2><p id="subtitle">Your business financial overview.</p></div>
  </div>
  <div class="actions">
+  <button type="button" id="sync-status" data-state="idle" aria-live="polite"></button>
   <button class="btn secondary" onclick="navigate('assistant')">✧ Ask AI</button>
   <button class="btn primary" onclick="openTransaction()">+ Add Entry</button>
  </div>
@@ -455,11 +509,11 @@ button {
 <section class="page" id="transactions">
  <div class="page-title"><h3>Income & Expense Management</h3><p>Record every business transaction.</p></div>
  <div class="toolbar">
-  <input id="searchTx" placeholder="Search transactions..." oninput="renderTransactions()">
-  <select id="filterTx" onchange="renderTransactions()"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+  <input id="searchTx" aria-label="Search transactions" placeholder="Search transactions..." oninput="renderTransactions()">
+  <select id="filterTx" aria-label="Filter by type" onchange="renderTransactions()"><option value="all">All Types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
   <button class="btn primary" onclick="openTransaction()">+ Add Entry</button>
  </div>
- <div class="panel"><div class="table-wrap"><table><thead><tr><th>DETAILS</th><th>TYPE</th><th>CATEGORY</th><th>PAYMENT</th><th>DATE</th><th>AMOUNT</th></tr></thead><tbody id="allList"></tbody></table></div></div>
+ <div class="panel"><div class="table-wrap"><table><thead><tr><th>DETAILS</th><th>TYPE</th><th>CATEGORY</th><th>PAYMENT</th><th>DATE</th><th>AMOUNT</th><th>ACTIONS</th></tr></thead><tbody id="allList"></tbody></table></div></div>
 </section>
 
 <!-- BUDGETS -->
@@ -501,9 +555,19 @@ button {
 <!-- REPORTS -->
 <section class="page" id="reports">
  <div class="page-title"><h3>Reports & Forecasting</h3><p>Financial performance and future estimates.</p></div>
+ <div class="toolbar">
+  <select id="reportPeriod" onchange="renderReports()" aria-label="Report period">
+   <option value="all">All time</option>
+   <option value="this-month">This month</option>
+   <option value="last-month">Last month</option>
+   <option value="last-3-months">Last 3 months</option>
+   <option value="last-6-months">Last 6 months</option>
+   <option value="last-12-months">Last 12 months</option>
+  </select>
+ </div>
  <div class="grid content-grid">
   <div class="panel"><h3>Profit & Loss Summary</h3><p class="sub">Based on recorded transactions</p><div id="plReport" class="result"></div><button class="btn primary" style="margin-top:15px" onclick="downloadPDF()">Download PDF Report</button><button class="btn secondary" style="margin:15px 0 0 6px" onclick="downloadCSV()">Export CSV</button></div>
-  <div class="panel"><h3>Profit Prediction</h3><p class="sub">Simple estimate using recent transaction data</p><div class="forecast" id="prediction">Rs. 0</div><p class="hint" id="predictionText">Estimated next period result</p><div class="alert info">This is a basic estimate, not a guaranteed forecast. More historical data improves the analysis.</div></div>
+  <div class="panel"><h3>Profit Forecast</h3><p class="sub">Scenario estimate from your recorded monthly trend</p><div class="forecast" id="prediction">Rs. 0</div><p class="hint" id="predictionText">Estimated next period result</p><div class="alert info">This is a basic estimate, not a guaranteed forecast. More historical data improves the analysis.</div></div>
  </div>
  <div class="panel"><div class="panel-heading"><div><h3>Income & Expenses</h3><p>Financial comparison</p></div></div><div class="chart-wrap"><canvas id="reportChart"></canvas></div></div>
 </section>
@@ -512,16 +576,17 @@ button {
 <section class="page" id="assistant">
  <div class="page-title"><h3>SpendLens AI Assistant ✧</h3><p>Ask about your business finances in English or Roman Urdu.</p></div>
  <div class="panel">
-  <div class="chat-box" id="chatBox"><div class="message bot">Assalam-o-Alaikum! 👋 I'm your SpendLens Finance Assistant. Aap mujh se apne business ke income, expenses, profit aur udhaar ke baare mein pooch sakte hain.<br><br>Try: "Is mahine ka profit kitna hai?"</div></div>
+  <div class="chat-box" id="chatBox"><div class="message bot">Assalam-o-Alaikum! I'm your SpendLens Finance Assistant. Aap mujh se apne business ke income, expenses, profit aur udhaar ke baare mein pooch sakte hain — ya entry bhi karwa sakte hain.<br><br>Try: "Is mahine ka profit kitna hai?" or "Petrol pe 2,500 kharcha hua"</div></div>
   <div class="quick">
    <button onclick="quickAsk('Is mahine ka profit kitna hai?')">Monthly Profit</button>
    <button onclick="quickAsk('Total expenses kitne hain?')">Total Expenses</button>
    <button onclick="quickAsk('Kitna udhaar baqi hai?')">Udhaar Balance</button>
    <button onclick="quickAsk('How can I save money?')">Saving Tips</button>
+   <button onclick="quickAsk('Petrol pe 2,500 kharcha hua')">Add Entry Example</button>
   </div>
-  <form class="chat-form" onsubmit="sendChat(event)"><input id="chatInput" placeholder="Ask in English or Roman Urdu..." required><button class="btn primary">Send ↑</button></form>
+  <form class="chat-form" onsubmit="sendChat(event)"><input id="chatInput" aria-label="Ask the assistant or type an entry" placeholder="Ask, or type an entry: Petrol pe 2,500 kharcha..." maxlength="500" required><button class="btn primary" id="chatSend">Send ↑</button></form>
  </div>
- <div class="alert info">Demo mode: responses are generated from your locally recorded data. Connect a real AI model through FastAPI for intelligent natural-language answers.</div>
+ <div class="alert info">AI answers use aggregate figures only — customer names, phone numbers and individual transactions never leave your account. Entries are saved only after you confirm them. If AI is unavailable, SpendLens answers from your recorded data directly.</div>
 </section>
 
 <!-- INSIGHTS -->
@@ -545,7 +610,7 @@ button {
  <div class="panel">
   <div class="upload-area">
    <div style="font-size:30px">▧</div><h3 style="margin-top:10px">Upload Receipt</h3>
-   <p>Choose a JPG or PNG image of your receipt.</p>
+   <p>Choose a JPG or PNG image. AI reads it in memory only — the image is never stored. Offline OCR is the fallback.</p>
    <input type="file" id="receiptFile" accept="image/*" style="max-width:260px;margin:auto">
    <button class="btn primary" style="margin-top:15px" onclick="scanReceipt()">Scan Receipt</button>
   </div>
@@ -568,7 +633,7 @@ button {
 </div>
 
 <!-- TRANSACTION MODAL -->
-<div class="modal" id="txModal"><div class="modal-box">
+<div class="modal" role="dialog" aria-modal="true" id="txModal"><div class="modal-box">
  <div class="modal-head"><h3>Add Business Entry</h3><button class="close" onclick="closeModal('txModal')">✕</button></div>
  <form id="txForm">
   <div class="form-grid">
@@ -581,24 +646,28 @@ button {
   </div>
   <button class="btn primary full-btn">Save Transaction</button>
  </form>
- <div class="alert info">Tip: You can also use the AI assistant to create an entry from a sentence.</div>
+ <div class="alert info">Tip: You can also tell the AI assistant, e.g. "Petrol pe 2,500 kharcha hua" — it will ask you to confirm before saving.</div>
 </div></div>
 
 <!-- UDHAAR MODAL -->
-<div class="modal" id="debtModal"><div class="modal-box">
+<div class="modal" role="dialog" aria-modal="true" id="debtModal"><div class="modal-box">
  <div class="modal-head"><h3>Add Customer Udhaar</h3><button class="close" onclick="closeModal('debtModal')">✕</button></div>
  <form id="debtForm">
   <label>Customer Name</label><input id="dName" required>
   <label>Phone Number (Optional)</label><input id="dPhone">
   <label>Amount (PKR)</label><input id="dAmount" type="number" min="1" required>
   <label>Due Date</label><input id="dDate" type="date" required>
+  <label style="display:flex;gap:8px;align-items:flex-start;font-weight:400">
+   <input id="dSaleRecorded" type="checkbox" style="width:auto;margin-top:2px">
+   <span>This sale is already recorded as income (payments will not be added as income again)</span>
+  </label>
   <button class="btn primary full-btn">Save Udhaar</button>
  </form>
 </div></div>
 
 <script>
 // SpendLens Phase 1 baseline: safer browser storage and real empty-state defaults.
-const SPENDLENS_VERSION="1.1.0-phase1";
+const SPENDLENS_VERSION="1.6.0-phase5-polish";
 // ---------------- DATA & STORAGE ----------------
 // Use local calendar dates (UTC conversion can shift the date in some time zones).
 const today=()=>{const d=new Date();const y=d.getFullYear();const m=String(d.getMonth()+1).padStart(2,"0");const day=String(d.getDate()).padStart(2,"0");return `${y}-${m}-${day}`};
@@ -619,6 +688,15 @@ function isValidDate(value){
 const localMonthKey=(date=new Date())=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}`;
 const paidAmount=debt=>(Array.isArray(debt.payments)?debt.payments:[]).reduce((sum,p)=>sum+(Number(p.amount)||0),0);
 const remainingAmount=debt=>Math.max(0,(Number(debt.amount)||0)-paidAmount(debt));
+function showToast(message){
+ const region=document.getElementById("toastRegion");
+ if(!region){console.log(message);return;}
+ const toast=document.createElement("div");
+ toast.className="toast";
+ toast.textContent=String(message);
+ region.appendChild(toast);
+ setTimeout(()=>toast.remove(),4200);
+}
 const money=n=>"Rs. "+Math.round(n).toLocaleString("en-PK");
 // Financial data is loaded from Firestore only after Firebase confirms the user.
 let activeUserId=null;
@@ -642,7 +720,10 @@ function save(){
  window.dispatchEvent(new CustomEvent("spendlens:datachange"));
  return true;
 }
+const analytics=()=>window.SpendLensAnalytics||null;
 function totals(){
+ const A=analytics();
+ if(A){const s=A.summarize(transactions);return {income:s.income,expense:s.expenses,profit:s.net};}
  let income=transactions.filter(t=>t.type==="income").reduce((s,t)=>s+t.amount,0);
  let expense=transactions.filter(t=>t.type==="expense").reduce((s,t)=>s+t.amount,0);
  return {income,expense,profit:income-expense};
@@ -650,7 +731,7 @@ function totals(){
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function monthTransactions(){
  const m=localMonthKey();
- return transactions.filter(t=>t.date.startsWith(m));
+ return transactions.filter(t=>(t.date||"").startsWith(m));
 }
 function currentExpense(category){
  return monthTransactions().filter(t=>t.type==="expense"&&t.category===category).reduce((s,t)=>s+t.amount,0);
@@ -695,12 +776,57 @@ function renderPage(page){
 }
 
 // ---------------- TRANSACTIONS ----------------
+let editingTxId=null;
 function openTransaction(){
- document.getElementById("txDate").value=today();
+ if(editingTxId===null){
+  document.getElementById("txForm").reset();
+  document.getElementById("txDate").value=today();
+ }
  document.getElementById("txModal").classList.add("show");
+ document.getElementById("txName").focus();
+}
+function editTransaction(id){
+ const tx=transactions.find(x=>String(x.id)===String(id));
+ if(!tx)return;
+ editingTxId=tx.id;
+ document.getElementById("txName").value=tx.name;
+ document.getElementById("txAmount").value=tx.amount;
+ document.getElementById("txType").value=tx.type;
+ document.getElementById("txCategory").value=tx.category;
+ document.getElementById("txPayment").value=tx.payment;
+ document.getElementById("txDate").value=tx.date;
+ openTransaction();
+}
+function deleteTransaction(id){
+ const tx=transactions.find(x=>String(x.id)===String(id));
+ if(!tx)return;
+ const warning=tx.source==="udhaar-payment"
+  ?"\n\nNote: this income came from an udhaar payment. Deleting it will not undo that payment record."
+  :"";
+ if(!confirm(`Delete "${tx.name}" (${money(tx.amount)})?${warning}`))return;
+ transactions=transactions.filter(x=>String(x.id)!==String(id));
+ save();refresh();
+ showToast("Transaction deleted.");
+}
+function deleteDebt(id){
+ const debt=debts.find(x=>String(x.id)===String(id));
+ if(!debt)return;
+ if(!confirm(`Delete udhaar record for ${debt.name}? Remaining: ${money(remainingAmount(debt))}. Linked income entries stay.`))return;
+ debts=debts.filter(x=>String(x.id)!==String(id));
+ save();refresh();
+ showToast("Udhaar record deleted.");
+}
+function deleteBudget(category){
+ if(!confirm(`Delete the ${category} budget?`))return;
+ budgets=budgets.filter(b=>b.category!==category);
+ save();refresh();
+ showToast("Budget deleted.");
 }
 function openDebt(){document.getElementById("dDate").value=today();document.getElementById("debtModal").classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show");editingTxId=null}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
+});
 document.querySelectorAll(".modal").forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove("show")});
 
 document.getElementById("txForm").onsubmit=e=>{
@@ -708,28 +834,41 @@ document.getElementById("txForm").onsubmit=e=>{
  const name=document.getElementById("txName").value.trim();
  const amountValue=document.getElementById("txAmount").value;
  const date=document.getElementById("txDate").value;
- if(!name){alert("Please enter a transaction description.");document.getElementById("txName").focus();return;}
- if(!isValidAmount(amountValue)){alert("Please enter an amount greater than zero.");document.getElementById("txAmount").focus();return;}
- if(!isValidDate(date)){alert("Please select a valid transaction date.");document.getElementById("txDate").focus();return;}
- transactions.unshift({
-  id:Date.now(),name,amount:Number(amountValue),
+ if(!name){showToast("Please enter a transaction description.");document.getElementById("txName").focus();return;}
+ if(!isValidAmount(amountValue)){showToast("Please enter an amount greater than zero.");document.getElementById("txAmount").focus();return;}
+ if(!isValidDate(date)){showToast("Please select a valid transaction date.");document.getElementById("txDate").focus();return;}
+ const values={name,amount:Number(amountValue),
   type:document.getElementById("txType").value,
   category:document.getElementById("txCategory").value,
-  payment:document.getElementById("txPayment").value,date
- });
+  payment:document.getElementById("txPayment").value,date};
+ if(editingTxId!==null){
+  const existing=transactions.find(x=>String(x.id)===String(editingTxId));
+  if(existing)Object.assign(existing,values);
+  showToast("Transaction updated.");
+ }else{
+  transactions.unshift({id:Date.now(),...values});
+  showToast("Transaction saved.");
+ }
  save();e.target.reset();closeModal("txModal");refresh();
 };
 
 function renderRows(list){
- if(!list.length)return '<tr><td colspan="6" class="empty">No transactions found.</td></tr>';
+ if(!list.length)return '<tr><td colspan="7" class="empty">No transactions found.</td></tr>';
  return list.map(t=>`<tr>
  <td><strong>${safe(t.name)}</strong></td>
  <td>${t.type==="income"?"Income":"Expense"}</td>
  <td>${safe(t.category)}</td><td>${safe(t.payment)}</td>
  <td>${safe(t.date)}</td>
  <td class="${t.type==="income"?"positive":"negative"}">${t.type==="income"?"+":"-"}${money(t.amount)}</td>
+ <td class="row-actions"><button data-edit-tx="${safe(String(t.id))}">Edit</button><button class="danger" data-delete-tx="${safe(String(t.id))}">Delete</button></td>
  </tr>`).join("");
 }
+document.getElementById("allList").addEventListener("click",e=>{
+ const edit=e.target.closest("[data-edit-tx]");
+ const del=e.target.closest("[data-delete-tx]");
+ if(edit)editTransaction(edit.dataset.editTx);
+ if(del)deleteTransaction(del.dataset.deleteTx);
+});
 function renderTransactions(){
  let q=(document.getElementById("searchTx").value||"").toLowerCase();
  let type=document.getElementById("filterTx").value;
@@ -763,6 +902,7 @@ function renderDashboard(){
  drawCash();
 }
 function drawChart(id,type,labels,datasets){
+ if(!window.Chart)return; // CDN failure must not break data loading.
  if(charts[id])charts[id].destroy();
  const el=document.getElementById(id);if(!el)return;
  charts[id]=new Chart(el,{type,data:{labels,datasets},options:{
@@ -772,13 +912,20 @@ function drawChart(id,type,labels,datasets){
  }});
 }
 function drawCash(){
- let labels=[],inc=[],exp=[];
- for(let i=5;i>=0;i--){
- let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
- let key=localMonthKey(d);
- labels.push(d.toLocaleDateString("en",{month:"short"}));
- inc.push(transactions.filter(t=>t.date.startsWith(key)&&t.type==="income").reduce((s,t)=>s+t.amount,0));
- exp.push(transactions.filter(t=>t.date.startsWith(key)&&t.type==="expense").reduce((s,t)=>s+t.amount,0));
+ let labels,inc,exp;
+ const A=analytics();
+ if(A){
+  const series=A.monthlySeries(transactions,6,today());
+  labels=series.map(m=>m.label);inc=series.map(m=>m.income);exp=series.map(m=>m.expenses);
+ }else{
+  labels=[];inc=[];exp=[];
+  for(let i=5;i>=0;i--){
+  let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
+  let key=localMonthKey(d);
+  labels.push(d.toLocaleDateString("en",{month:"short"}));
+  inc.push(transactions.filter(t=>(t.date||"").startsWith(key)&&t.type==="income").reduce((s,t)=>s+t.amount,0));
+  exp.push(transactions.filter(t=>(t.date||"").startsWith(key)&&t.type==="expense").reduce((s,t)=>s+t.amount,0));
+  }
  }
  drawChart("cashChart","bar",labels,[
  {label:"Income",data:inc,backgroundColor:"#4F6815",borderRadius:5},
@@ -791,7 +938,7 @@ function renderBudgets(){
  document.getElementById("budgetList").innerHTML=budgets.map((b,i)=>{
  let spent=currentExpense(b.category),pct=b.limit>0?spent/b.limit*100:0;
  return `<div style="margin:22px 0">
- <div class="budget-item"><strong>${safe(b.category)}</strong><span>${money(spent)} / ${money(b.limit)}</span></div>
+ <div class="budget-item"><strong>${safe(b.category)}</strong><span>${money(spent)} / ${money(b.limit)} <button class="text-btn" data-category="${safe(b.category)}" onclick="deleteBudget(this.dataset.category)">Delete</button></span></div>
  <div class="progress"><div style="width:${Math.min(100,pct)}%;background:${pct>=100?"#e46b6b":"var(--cherry)"}"></div></div>
  <p class="hint">${Math.round(pct)}% used ${pct>=100?"• Budget exceeded":pct>=80?"• Approaching limit":"• Within budget"}</p>
  </div>`;
@@ -801,13 +948,13 @@ function addBudget(){
  const categoryInput=prompt("Enter budget category:");
  if(categoryInput===null)return;
  const category=categoryInput.trim();
- if(!category){alert("Please enter a budget category.");return;}
+ if(!category){showToast("Please enter a budget category.");return;}
  if(budgets.some(item=>String(item.category).toLowerCase()===category.toLowerCase())){
-  alert("A budget for this category already exists.");return;
+  showToast("A budget for this category already exists.");return;
  }
  const limitInput=prompt("Enter monthly limit (PKR):");
  if(limitInput===null)return;
- if(!isValidAmount(limitInput.trim())){alert("Please enter a budget limit greater than zero.");return;}
+ if(!isValidAmount(limitInput.trim())){showToast("Please enter a budget limit greater than zero.");return;}
  const limit=Number(limitInput);
  budgets.push({category,limit});save();renderBudgets();renderDashboard();
 }
@@ -819,13 +966,20 @@ function renderCashflow(){
  document.getElementById("flowOut").textContent=money(t.expense);
  document.getElementById("flowNet").textContent=money(t.profit);
  document.getElementById("flowDebt").textContent=money(debt);
- let labels=[],inc=[],exp=[];
- for(let i=5;i>=0;i--){
- let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
- let key=localMonthKey(d);
- labels.push(d.toLocaleDateString("en",{month:"short"}));
- inc.push(transactions.filter(x=>x.date.startsWith(key)&&x.type==="income").reduce((s,x)=>s+x.amount,0));
- exp.push(transactions.filter(x=>x.date.startsWith(key)&&x.type==="expense").reduce((s,x)=>s+x.amount,0));
+ let labels,inc,exp;
+ const A=analytics();
+ if(A){
+  const series=A.monthlySeries(transactions,6,today());
+  labels=series.map(m=>m.label);inc=series.map(m=>m.income);exp=series.map(m=>m.expenses);
+ }else{
+  labels=[];inc=[];exp=[];
+  for(let i=5;i>=0;i--){
+  let d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);
+  let key=localMonthKey(d);
+  labels.push(d.toLocaleDateString("en",{month:"short"}));
+  inc.push(transactions.filter(x=>(x.date||"").startsWith(key)&&x.type==="income").reduce((s,x)=>s+x.amount,0));
+  exp.push(transactions.filter(x=>(x.date||"").startsWith(key)&&x.type==="expense").reduce((s,x)=>s+x.amount,0));
+  }
  }
  drawChart("flowChart","line",labels,[
  {label:"Income",data:inc,borderColor:"var(--cherry)",backgroundColor:"var(--cherry)22",fill:true,tension:.3},
@@ -840,13 +994,14 @@ document.getElementById("debtForm").onsubmit=e=>{
  const phone=document.getElementById("dPhone").value.trim();
  const amountValue=document.getElementById("dAmount").value;
  const due=document.getElementById("dDate").value;
- if(!name){alert("Please enter the customer's name.");document.getElementById("dName").focus();return;}
+ if(!name){showToast("Please enter the customer's name.");document.getElementById("dName").focus();return;}
  if(phone && !/^[+0-9()\s-]{7,20}$/.test(phone)){
-  alert("Please enter a valid phone number, or leave it blank.");document.getElementById("dPhone").focus();return;
+  showToast("Please enter a valid phone number, or leave it blank.");document.getElementById("dPhone").focus();return;
  }
- if(!isValidAmount(amountValue)){alert("Please enter a debt amount greater than zero.");document.getElementById("dAmount").focus();return;}
- if(!isValidDate(due)){alert("Please select a valid due date.");document.getElementById("dDate").focus();return;}
- debts.push({id:Date.now(),name,phone,amount:Number(amountValue),due});
+ if(!isValidAmount(amountValue)){showToast("Please enter a debt amount greater than zero.");document.getElementById("dAmount").focus();return;}
+ if(!isValidDate(due)){showToast("Please select a valid due date.");document.getElementById("dDate").focus();return;}
+ debts.push({id:Date.now(),name,phone,amount:Number(amountValue),due,
+  saleRecorded:document.getElementById("dSaleRecorded").checked});
  save();e.target.reset();closeModal("debtModal");renderDebts();
 };
 function renderDebts(){
@@ -861,44 +1016,96 @@ function renderDebts(){
  <tr><td><strong>${safe(d.name)}</strong></td><td>${safe(d.phone||"-")}</td>
  <td>${money(remainingAmount(d))} <small>of ${money(d.amount)}</small></td><td>${safe(d.due)}</td>
  <td><span class="status ${d.due<today()&&remainingAmount(d)>0?"late":""}">${remainingAmount(d)<=0?"Paid":d.due<today()?"Overdue":"Pending"}</span></td>
- <td><button class="text-btn" onclick="remind(${d.id})">AI Reminder</button> <button class="text-btn" onclick="collect(${d.id})">Record payment</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No udhaar records yet.</td></tr>';
+ <td><button class="text-btn" data-id="${safe(d.id)}" onclick="remind(this.dataset.id)">AI Reminder</button> <button class="text-btn" data-id="${safe(d.id)}" onclick="collect(this.dataset.id)">Record payment</button> <button class="text-btn" data-id="${safe(d.id)}" onclick="deleteDebt(this.dataset.id)">Delete</button></td></tr>`).join(""):'<tr><td colspan="6" class="empty">No udhaar records yet.</td></tr>';
 }
-function remind(id){
- let d=debts.find(x=>x.id===id);if(!d)return;
- let msg=`Assalam-o-Alaikum ${d.name}, aap ke zimma ${money(remainingAmount(d))} ki payment baqi hai. Barah-e-karam payment clear kar dein. Shukriya!`;
- navigator.clipboard?.writeText(msg).then(()=>alert("Reminder copied:\n"+msg)).catch(()=>alert(msg));
+async function remind(id){
+ let d=debts.find(x=>String(x.id)===String(id));if(!d)return;
+ const remaining=remainingAmount(d);
+ const daysOverdue=d.due&&d.due<today()
+  ?Math.round((Date.parse(today())-Date.parse(d.due))/86400000):0;
+ let msg=null;
+ const ai=window.SpendLensAi;
+ if(ai){
+  try{
+   // Figures only — the name is inserted here, never sent to AI.
+   const result=await ai.reminderAi(
+    remaining,daysOverdue,daysOverdue>30?"firm":"polite");
+   msg=result.message.replaceAll("{name}",d.name);
+  }catch(error){
+   console.warn("AI reminder failed, using template:",error.message);
+  }
+ }
+ if(!msg){
+  msg=`Assalam-o-Alaikum ${d.name}, aap ke zimma ${money(remaining)} ki payment baqi hai. Barah-e-karam payment clear kar dein. Shukriya!`;
+ }
+ navigator.clipboard?.writeText(msg)
+  .then(()=>showToast("Reminder copied:\n"+msg))
+  .catch(()=>showToast(msg));
 }
 function collect(id){
- const d=debts.find(x=>x.id===id);if(!d)return;
+ const d=debts.find(x=>String(x.id)===String(id));if(!d)return;
  const remaining=remainingAmount(d);
- if(remaining<=0){alert("This debt is already fully paid.");return;}
+ if(remaining<=0){showToast("This debt is already fully paid.");return;}
  const entered=prompt(`Remaining balance: ${money(remaining)}\nEnter amount received:`);
  if(entered===null)return;
  const amount=Number(String(entered).replace(/,/g,""));
- if(!Number.isFinite(amount)||amount<=0||amount>remaining){alert("Enter a valid payment greater than zero and no more than the remaining balance.");return;}
- d.payments=[...(Array.isArray(d.payments)?d.payments:[]),{id:Date.now(),amount,date:today()}];
- save();renderDebts();
+ if(!Number.isFinite(amount)||amount<=0||amount>remaining){showToast("Enter a valid payment greater than zero and no more than the remaining balance.");return;}
+ const paymentId=Date.now();
+ d.payments=[...(Array.isArray(d.payments)?d.payments:[]),{id:paymentId,amount,date:today()}];
+ // Cash-basis udhaar (approved 2026-12-20): money received is income,
+ // unless the sale was already recorded as income. Legacy debts have
+ // no saleRecorded flag, so ask once instead of risking double-count.
+ let addIncome=d.saleRecorded!==true;
+ if(d.saleRecorded===undefined){
+  addIncome=confirm("Also add this payment as income?\n\nChoose OK if this sale was NOT already recorded as income. Choose Cancel if it was.");
+  d.saleRecorded=!addIncome;
+ }
+ if(addIncome){
+  transactions.unshift({
+   id:`udhaar-${d.id}-${paymentId}`,
+   name:`Udhaar payment \u2014 ${d.name}`,
+   amount,type:"income",category:"Sales",payment:"Cash",
+   date:today(),source:"udhaar-payment",debtId:d.id
+  });
+ }
+ save();renderDebts();renderDashboard();
 }
 
 // ---------------- REPORTS ----------------
 function renderReports(){
+ const A=analytics();
+ const period=document.getElementById("reportPeriod")?.value||"all";
  let t=totals();
+ let periodLine="";
+ if(A&&period!=="all"){
+  const s=A.summarize(transactions,A.periodRange(period,today()));
+  periodLine=`\n\nSelected period (${period.replace(/-/g," ")}):\nIncome: ${money(s.income)}\nExpenses: ${money(s.expenses)}\nNet: ${money(s.net)}\nTransactions: ${s.count}`;
+ }
  document.getElementById("plReport").textContent=
- `Total Income: ${money(t.income)}\nTotal Expenses: ${money(t.expense)}\nNet Profit/Loss: ${money(t.profit)}\nOutstanding Udhaar: ${money(debts.reduce((s,d)=>s+remainingAmount(d),0))}\n\nTransactions: ${transactions.length}`;
- let avg=t.profit/Math.max(1,new Set(transactions.map(x=>x.date.slice(0,7))).size);
+ `Total Income: ${money(t.income)}\nTotal Expenses: ${money(t.expense)}\nNet Profit/Loss: ${money(t.profit)}\nOutstanding Udhaar: ${money(debts.reduce((s,d)=>s+remainingAmount(d),0))}\n\nTransactions: ${transactions.length}`+periodLine;
+ let avg=A?A.forecastInputs(transactions,today()).averageMonthlyNet
+  :t.profit/Math.max(1,new Set(transactions.map(x=>(x.date||"").slice(0,7)).filter(Boolean)).size);
  document.getElementById("prediction").textContent=money(avg);
- document.getElementById("predictionText").textContent="Average monthly net result based on recorded months (basic estimate).";
+ if(A){
+  const f=A.forecastScenarios(transactions,today());
+  document.getElementById("prediction").textContent=money(f.base);
+  document.getElementById("predictionText").textContent=
+   `Next-month scenarios from ${f.monthsWithData} recorded month(s): conservative ${money(f.conservative)}, base ${money(f.base)}, optimistic ${money(f.optimistic)}. Confidence: ${f.confidence}. Trend: ${money(f.trendPerMonth)}/month.`;
+ }else{
+  document.getElementById("predictionText").textContent="Average monthly net result based on recorded months (basic estimate).";
+ }
  drawChart("reportChart","doughnut",["Income","Expenses"],[
  {label:"PKR",data:[t.income,t.expense],backgroundColor:["#187A45","#C4473A"],borderWidth:0}
  ]);
 }
 function downloadCSV(){
  let rows=[["Description","Type","Category","Payment","Date","Amount"],...transactions.map(t=>[t.name,t.type,t.category,t.payment,t.date,t.amount])];
- let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+ let csvCell=v=>{let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ let csv=rows.map(r=>r.map(csvCell).join(",")).join("\n");
  downloadFile("\uFEFF"+csv,"spendlens-transactions.csv","text/csv");
 }
 function downloadPDF(){
- if(!window.jspdf){alert("PDF library not loaded. Check internet connection.");return}
+ if(!window.jspdf){showToast("PDF library not loaded. Check internet connection.");return}
  const t=totals(),doc=new jspdf.jsPDF();
  doc.setFontSize(22);doc.text("SpendLens Financial Report",15,20);
  doc.setFontSize(11);doc.text("Business: "+settings.name,15,32);
@@ -921,18 +1128,151 @@ function downloadFile(content,name,type){
  let a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
 
-// ---------------- AI ASSISTANT DEMO ----------------
-function quickAsk(q){document.getElementById("chatInput").value=q;document.getElementById("chatInput").focus()}
-function sendChat(e){
+// ---------------- AI ASSISTANT (Phase 3) ----------------
+// Grounded Q&A and sentence-to-entry through the Phase 2B gateway.
+// The regex assistant below remains as an offline fallback.
+let chatBusy=false;
+let pendingDraft=null;
+
+function quickAsk(q){
+ const input=document.getElementById("chatInput");
+ input.value=q;
+ document.querySelector(".chat-form").requestSubmit();
+}
+// An entry sentence carries an amount plus a transaction verb, and is
+// not phrased as a question.
+function looksLikeEntry(q){
+ const s=q.toLowerCase();
+ if(/\?|kitna|kitne|how much|what|why|kab|when/.test(s))return false;
+ const hasAmount=/(?:rs\.?|pkr)?\s*[\d][\d,]*/.test(s);
+ const hasVerb=/kharcha|kharida|khareeda|spent|paid|payment di|bill diya|rent diya|kiraya|sale hui|becha|income|received|mila|kamai|earned|sold|purchase/.test(s);
+ return hasAmount&&hasVerb;
+}
+async function sendChat(e){
  e.preventDefault();
- let input=document.getElementById("chatInput"),q=input.value.trim();if(!q)return;
+ let input=document.getElementById("chatInput"),q=input.value.trim();
+ if(!q||chatBusy)return;
  addMessage(q,"user");input.value="";
- let response=answerQuestion(q);
- setTimeout(()=>addMessage(response,"bot"),250);
+ chatBusy=true;
+ const sendBtn=document.getElementById("chatSend");
+ if(sendBtn)sendBtn.disabled=true;
+ const typing=addMessage("Soch raha hoon\u2026","bot typing");
+ try{
+  if(looksLikeEntry(q))await handleEntrySentence(q,typing);
+  else await handleQuestion(q,typing);
+ }finally{
+  typing.remove();
+  chatBusy=false;
+  if(sendBtn)sendBtn.disabled=false;
+  input.focus();
+ }
+}
+async function handleQuestion(q,typing){
+ const ai=window.SpendLensAi;
+ if(ai){
+  try{
+   const result=await ai.askAi(q,window.spendLensGetData());
+   typing.remove();
+   addMessage(result.answer,"bot");
+   if(typeof result.remainingToday==="number")
+    addMessage(`AI requests remaining today: ${result.remainingToday}`,"bot");
+   return;
+  }catch(error){
+   console.warn("AI ask failed, using local fallback:",error.message);
+  }
+ }
+ typing.remove();
+ addMessage(answerQuestion(q)+"\n\n(Answered from your recorded data — AI is unavailable right now.)","bot");
+}
+async function handleEntrySentence(q,typing){
+ const ai=window.SpendLensAi;
+ let draft=null,source="ai-entry";
+ if(ai){
+  try{
+   const result=await ai.parseEntryAi(q);
+   draft=result.draft;
+  }catch(error){
+   console.warn("AI parse failed, using local fallback:",error.message);
+  }
+ }
+ if(!draft){
+  const local=parseSentence(q);
+  if(local){
+   draft={...local,date:today(),confidence:"low"};
+   source="local-entry";
+  }
+ }
+ typing.remove();
+ if(!draft||!draft.amount){
+  addMessage("Main is entry ki amount samajh nahi saka. Misal: \"Petrol pe 2,500 kharcha hua\" — ya + Add Entry se manually add kar dein.","bot");
+  return;
+ }
+ showDraftConfirmation(draft,source);
+}
+function showDraftConfirmation(draft,source){
+ pendingDraft={draft,source};
+ const box=document.getElementById("chatBox");
+ const div=document.createElement("div");
+ div.className="message bot";
+ const intro=document.createElement("div");
+ intro.textContent="Ye entry save karoon? Confirm karne se pehle kuch save nahi hoga.";
+ const card=document.createElement("div");
+ card.className="draft-card";
+ const title=document.createElement("strong");
+ title.textContent=`${draft.type==="income"?"Income":"Expense"} \u00b7 ${money(draft.amount)}`;
+ const details=document.createElement("div");
+ details.textContent=`${draft.name} \u00b7 ${draft.category} \u00b7 ${draft.payment} \u00b7 ${draft.date||today()}${draft.confidence==="low"?" \u00b7 please check carefully":""}`;
+ const actions=document.createElement("div");
+ actions.className="draft-actions";
+ const makeBtn=(label,cls,fn)=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=label;if(cls)b.className=cls;
+  b.onclick=()=>{actions.querySelectorAll("button").forEach(x=>x.disabled=true);fn();};
+  return b;
+ };
+ actions.append(
+  makeBtn("Confirm & Save","confirm",confirmDraft),
+  makeBtn("Edit","",editDraft),
+  makeBtn("Cancel","",cancelDraft)
+ );
+ card.append(title,details,actions);
+ div.append(intro,card);
+ box.appendChild(div);
+ box.scrollTop=box.scrollHeight;
+}
+function confirmDraft(){
+ if(!pendingDraft)return;
+ const {draft,source}=pendingDraft;
+ pendingDraft=null;
+ transactions.unshift({
+  id:Date.now(),name:draft.name,amount:Number(draft.amount),
+  type:draft.type,category:draft.category,payment:draft.payment,
+  date:draft.date||today(),source
+ });
+ save();refresh();
+ addMessage(`Saved: ${draft.type==="income"?"Income":"Expense"} ${money(draft.amount)} \u2014 ${draft.name} (${draft.category}).`,"bot");
+}
+function editDraft(){
+ if(!pendingDraft)return;
+ const {draft}=pendingDraft;
+ pendingDraft=null;
+ document.getElementById("txName").value=draft.name;
+ document.getElementById("txAmount").value=draft.amount;
+ document.getElementById("txType").value=draft.type;
+ document.getElementById("txCategory").value=draft.category;
+ document.getElementById("txPayment").value=draft.payment;
+ openTransaction();
+ if(draft.date)document.getElementById("txDate").value=draft.date;
+ addMessage("Entry form mein bhar di hai — check karke Save Transaction dabayein.","bot");
+}
+function cancelDraft(){
+ pendingDraft=null;
+ addMessage("Theek hai, entry save nahi ki.","bot");
 }
 function addMessage(text,type){
  let box=document.getElementById("chatBox"),div=document.createElement("div");
  div.className="message "+type;div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight;
+ return div;
 }
 function answerQuestion(q){
  let s=q.toLowerCase(),t=totals(),debt=debts.reduce((a,d)=>a+remainingAmount(d),0);
@@ -967,48 +1307,116 @@ function parseSentence(q){
 }
 
 // ---------------- INSIGHTS ----------------
-function runInsights(){
- let t=totals(),byCategory={};
- transactions.filter(x=>x.type==="expense").forEach(x=>byCategory[x.category]=(byCategory[x.category]||0)+x.amount);
- let biggest=Object.entries(byCategory).sort((a,b)=>b[1]-a[1])[0];
- let alerts=[];
- if(t.profit<0)alerts.push("Your expenses exceed your recorded income.");
- if(biggest)alerts.push(`Largest recorded expense category: ${biggest[0]} (${money(biggest[1])}).`);
- budgets.forEach(b=>{
- let spent=currentExpense(b.category);
- if(spent>b.limit)alerts.push(`${b.category} budget exceeded by ${money(spent-b.limit)}.`);
- else if(spent>=b.limit*.8)alerts.push(`${b.category} budget is nearly used.`);
- });
- if(!alerts.length)alerts.push("No major issues detected in the available sample data.");
- document.getElementById("insightOutput").innerHTML=`
- <div class="alert info"><strong>Financial Analysis Agent</strong><br>Income: ${money(t.income)} | Expenses: ${money(t.expense)} | Profit/Loss: ${money(t.profit)}</div>
- ${alerts.map(a=>`<div class="alert warning">✧ ${safe(a)}</div>`).join("")}
- <div class="alert success"><strong>Cost-saving suggestion:</strong> Review your largest spending category, compare supplier costs and set monthly limits. These insights are based on recorded transactions, not external market data.</div>`;
+async function runInsights(){
+ const A=analytics();
+ const output=document.getElementById("insightOutput");
+ let t=totals();
+ let flags=A?A.detectAnomalies(transactions,budgets,settings,today()):[];
+ const flagText=flag=>{
+  const f=flag.figures||{};
+  switch(flag.type){
+   case "negative-month":return `This month is negative: income ${money(f.income)}, expenses ${money(f.expenses)}.`;
+   case "expense-spike":return `Expenses this month (${money(f.currentExpenses)}) are well above your recent average (${money(f.averageExpenses)}).`;
+   case "income-drop":return `Income this month (${money(f.currentIncome)}) is below half your recent average (${money(f.averageIncome)}).`;
+   case "budget-exceeded":return `${flag.category} budget exceeded: ${money(f.spent)} of ${money(f.limit)}.`;
+   case "budget-near-limit":return `${flag.category} budget nearly used: ${money(f.spent)} of ${money(f.limit)} (projected ${money(f.projectedMonthEnd)}).`;
+   case "largest-expense-category":return `Largest expense category this month: ${flag.category} (${money(f.amount)}, ${Math.round((f.shareOfExpenses||0)*100)}% of expenses).`;
+   default:return flag.type;
+  }
+ };
+ const deterministic=`
+ <div class="alert info"><strong>Your figures</strong><br>Income: ${money(t.income)} | Expenses: ${money(t.expense)} | Profit/Loss: ${money(t.profit)}</div>
+ ${flags.length?flags.map(f=>`<div class="alert ${f.severity==="warning"?"warning":"info"}">\u2727 ${safe(flagText(f))}</div>`).join(""):'<div class="alert success">No major issues detected in your recorded data.</div>'}`;
+ output.innerHTML=deterministic+'<div class="alert info" id="aiInsights">AI analysis likh raha hai\u2026</div>';
+ const ai=window.SpendLensAi;
+ if(!ai||!A){
+  document.getElementById("aiInsights")?.remove();
+  return;
+ }
+ try{
+  const result=await ai.insightsAi(window.spendLensGetData());
+  const el=document.getElementById("aiInsights");
+  if(!el)return;
+  el.className="alert success";
+  el.innerHTML=`<strong>AI Insights</strong><br>${safe(result.summary)}`+
+   (result.observations?.length?`<br><br>${result.observations.map(o=>"\u2022 "+safe(o)).join("<br>")}`:"")+
+   (result.suggestions?.length?`<br><br><strong>Suggestions</strong><br>${result.suggestions.map(s=>"\u2022 "+safe(s)).join("<br>")}`:"")+
+   (typeof result.remainingToday==="number"?`<br><br><small>AI requests remaining today: ${result.remainingToday}</small>`:"");
+ }catch(error){
+  console.warn("AI insights failed:",error.message);
+  document.getElementById("aiInsights")?.remove();
+ }
 }
 
 // ---------------- OCR RECEIPT ----------------
+async function fileToResizedBase64(file){
+ const bitmap=await createImageBitmap(file);
+ const scale=Math.min(1,1280/Math.max(bitmap.width,bitmap.height));
+ const canvas=document.createElement("canvas");
+ canvas.width=Math.round(bitmap.width*scale);
+ canvas.height=Math.round(bitmap.height*scale);
+ canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+ const dataUrl=canvas.toDataURL("image/jpeg",0.85);
+ return {base64:dataUrl.split(",")[1],mimeType:"image/jpeg"};
+}
 async function scanReceipt(){
  let file=document.getElementById("receiptFile").files[0];
- if(!file)return alert("Please upload a receipt image first.");
- if(!window.Tesseract)return alert("OCR library not loaded. Check internet connection.");
- document.getElementById("ocrStatus").textContent="Reading receipt... Please wait.";
+ if(!file)return showToast("Please upload a receipt image first.");
+ const status=document.getElementById("ocrStatus");
+ const resultBox=document.getElementById("ocrResult");
+ resultBox.innerHTML="";
+ status.textContent="Reading receipt... Please wait.";
+ const ai=window.SpendLensAi;
+ if(ai){
+  try{
+   const image=await fileToResizedBase64(file);
+   const result=await ai.receiptAi(image.base64,image.mimeType);
+   const draft=result.draft;
+   status.textContent="Receipt read by AI. Please confirm before saving.";
+   resultBox.innerHTML=`
+   <div class="result" id="receiptDraft"></div>
+   <button class="btn primary" style="margin-top:12px" onclick="useReceiptDraft()">Review & Save Expense</button>`;
+   document.getElementById("receiptDraft").textContent=
+    `${draft.merchant||draft.name}\nAmount: ${money(draft.amount)}\nCategory: ${draft.category} | Payment: ${draft.payment} | Date: ${draft.date||today()}\nConfidence: ${draft.confidence}`;
+   window.__receiptDraft=draft;
+   return;
+  }catch(error){
+   console.warn("AI receipt failed, falling back to OCR:",error.message);
+   status.textContent="AI could not read it — trying offline OCR...";
+  }
+ }
+ if(!window.Tesseract){
+  status.textContent="Could not read this image. Try a clearer picture.";
+  return;
+ }
  try{
   let result=await Tesseract.recognize(file,"eng");
   let text=result.data.text;
-  document.getElementById("ocrStatus").textContent="OCR completed successfully.";
-  document.getElementById("ocrResult").innerHTML=`
+  status.textContent="OCR completed. Please check the amount before saving.";
+  resultBox.innerHTML=`
   <div class="result" id="ocrText"></div>
   <button class="btn primary" style="margin-top:12px" onclick="useOCR()">Use as Expense Entry</button>`;
   document.getElementById("ocrText").textContent=text;
  }catch(err){
-  document.getElementById("ocrStatus").textContent="Could not read this image. Try a clearer picture.";
+  status.textContent="Could not read this image. Try a clearer picture.";
  }
+}
+function useReceiptDraft(){
+ const draft=window.__receiptDraft;
+ if(!draft)return;
+ document.getElementById("txName").value=draft.merchant||draft.name;
+ document.getElementById("txAmount").value=draft.amount;
+ document.getElementById("txType").value="expense";
+ document.getElementById("txCategory").value=draft.category;
+ document.getElementById("txPayment").value=draft.payment;
+ openTransaction();
+ if(draft.date)document.getElementById("txDate").value=draft.date;
 }
 function useOCR(){
  let text=document.getElementById("ocrText").textContent;
  let matches=[...text.matchAll(/(?:Rs\.?|PKR)\s*([\d,]+(?:\.\d{1,2})?)/gi)];
  let amount=matches.length?Number(matches[matches.length-1][1].replace(/,/g,"")):0;
- if(!amount){alert("Amount could not be identified. Please add the expense manually.");return}
+ if(!amount){showToast("Amount could not be identified. Please add the expense manually.");return}
  document.getElementById("txName").value="Receipt expense";
  document.getElementById("txAmount").value=amount;
  document.getElementById("txType").value="expense";
@@ -1019,18 +1427,18 @@ function useOCR(){
 function saveSettings(){
  const name=document.getElementById("businessName").value.trim();
  const budgetValue=document.getElementById("monthlyBudget").value;
- if(!name){alert("Please enter a business name.");document.getElementById("businessName").focus();return;}
- if(!isValidAmount(budgetValue)){alert("Please enter a monthly budget greater than zero.");document.getElementById("monthlyBudget").focus();return;}
+ if(!name){showToast("Please enter a business name.");document.getElementById("businessName").focus();return;}
+ if(!isValidAmount(budgetValue)){showToast("Please enter a monthly budget greater than zero.");document.getElementById("monthlyBudget").focus();return;}
  settings.name=name;
  settings.budget=Number(budgetValue);
  const businessName=document.getElementById("profile-business-name");
  if(businessName)businessName.textContent=settings.name;
- save();alert("Settings saved!");refresh();
+ save();showToast("Settings saved!");refresh();
 }
 
 // ---------------- REFRESH ----------------
 function refresh(){
- save();renderDashboard();
+ renderDashboard();
  const active=document.querySelector(".page.active")?.id;
  if(active)renderPage(active);
 }
@@ -1065,6 +1473,7 @@ window.spendLensSetData = function(data){
  if(activePage&&activePage!=="dashboard")renderPage(activePage);
 };
 window.spendLensClearData = function(){
+ pendingDraft=null;
  transactions=[];
  debts=[];
  budgets=[];
@@ -1076,6 +1485,13 @@ window.spendLensClearData = function(){
 };
 
 </script>
+<script type="module">
+import * as SpendLensAnalytics from "./analytics.js";
+import { askAi, parseEntryAi, insightsAi, receiptAi, reminderAi } from "./ai-client.js";
+window.SpendLensAnalytics = SpendLensAnalytics;
+window.SpendLensAi = { askAi, parseEntryAi, insightsAi, receiptAi, reminderAi };
+</script>
 <script type="module" src="./auth-ui.js"></script>
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
 </body>
 </html>

@@ -1,8 +1,8 @@
-.DS_Store
-Thumbs.db
-.vscode/
+node_modules/
 .env
 .env.*
 !.env.example
-firebase-debug.log
-.firebaserc
+*service-account*.json
+.vercel/
+.DS_Store
+Thumbs.db
